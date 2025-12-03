@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tinu's Random Number Program</title>
+</head>
+<body>
+
+<h2>Random Output for Tinu</h2>
+
+<div id="output" style="font-size:18px;"></div>
+
+<script>
+// Function to print a random set of numbers
+function printRandomSet(count) {
+    let text = "<strong>Random Set of Numbers:</strong><br>";
+    for (let i = 0; i < count; i++) {
+        text += (Math.floor(Math.random() * 100) + 1) + " ";
+    }
+    text += "<br><br>";
+    return text;
+}
+
+// Function to print a random number and its rounded value
+function printRandomAndRounded() {
+    let num = Math.random() * 100;
+    let text = "<strong>Random Number:</strong> " + num + "<br>";
+    text += "<strong>Rounded Value:</strong> " + num.toFixed(2) + "<br><br>";
+    return text;
+}
+
+// Function to print the current date
+function printCurrentDate() {
+    let today = new Date();
+    return "<strong>Current Date:</strong> " + today.toISOString().split("T")[0];
+}
+
+// Main function
+function main() {
+    let outputDiv = document.getElementById("output");
+
+    let result = "";
+    result += printRandomSet(10);        // 10 random numbers
+    result += printRandomAndRounded();   // random float + rounded value
+    result += printCurrentDate();        // today's date
+
+    outputDiv.innerHTML = result;
+}
+
+// Run the program
+main();
+</script>
+
+</body>
+</html>
